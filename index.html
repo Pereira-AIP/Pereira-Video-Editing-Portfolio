@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pereira | Video Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a1f;--ink:#eef1ff;--mute:#aab2d6;--a:#5b5bff;--b:#2ec5ff;--g:linear-gradient(135deg,var(--a),var(--b));--line:rgba(255,255,255,.14);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Unbounded","DM Sans",system-ui,sans-serif;line-height:1.18;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(55% 45% at 90% 0%,rgba(91,91,255,.30),transparent 70%),radial-gradient(50% 45% at 0% 100%,rgba(46,197,255,.18),transparent 70%),var(--bg)}
+.bg i{position:absolute;top:-20%;height:140%;width:16vw;transform:skewX(-22deg);background:linear-gradient(180deg,transparent,rgba(91,91,255,.5),transparent);opacity:.18;filter:blur(30px)}
+.bg i:nth-child(1){left:12%}.bg i:nth-child(2){left:70%;background:linear-gradient(180deg,transparent,rgba(46,197,255,.5),transparent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.hero{display:grid;grid-template-columns:1fr minmax(230px,340px);grid-template-areas:"hi photo" "txt photo";column-gap:56px;align-content:start;padding-top:clamp(48px,10vh,100px);padding-bottom:30px}
+.hi{grid-area:hi;align-self:end}.txt{grid-area:txt}
+.role{margin-top:12px;font:500 clamp(18px,2.8vw,26px)/1.3 "Unbounded","DM Sans",sans-serif;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+h1{font-size:clamp(34px,6vw,60px)}
+.about{max-width:60ch;margin-top:24px;color:var(--mute)}
+.about p+p{margin-top:14px}
+.photo{grid-area:photo;position:relative;align-self:center;aspect-ratio:4/5;border-radius:30px;background:linear-gradient(160deg,#23287a,#0f5f8a);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;overflow:hidden}
+.photo::after{content:"";position:absolute;inset:0;border-radius:30px;border:1px solid rgba(255,255,255,.25)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:14px 26px;border-radius:99px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.07)}
+.btn.pri{background:var(--g);border-color:transparent;color:#fff}
+@media(max-width:760px){.hero{grid-template-columns:1fr;grid-template-areas:"hi" "photo" "txt"}.photo{width:min(300px,100%);margin:24px 0 6px}}
+.work{padding:80px 0 50px;text-align:center}
+.work h2{font-size:clamp(24px,3.8vw,36px)}
+.hint{color:var(--mute);font-size:15px;margin-top:6px}
+.stage{position:relative;width:100%;height:calc(var(--w,230px)*1.78 + 190px);padding-top:44px;perspective:1300px;perspective-origin:50% 26%;touch-action:pan-y;cursor:grab;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;overflow:hidden}
+.stage:active{cursor:grabbing}
+.ring{position:relative;width:var(--w);height:calc(var(--w)*1.78);transform-style:preserve-3d}
+.card{position:absolute;inset:0;transform-style:preserve-3d}
+.card::after{content:"";position:absolute;left:-8%;width:116%;height:70px;bottom:-84px;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);transform:rotateX(90deg);filter:blur(5px)}
+.ph{position:relative;border-radius:40px;padding:0;background:#0d1030;box-shadow:0 30px 50px -22px #000;transition:box-shadow .5s;filter:brightness(var(--br,1))}
+.float .ph{position:absolute;inset:0;transform:translateZ(12px);backface-visibility:hidden}
+.ly,.bk{position:absolute;inset:0;border-radius:40px;filter:brightness(var(--br,1))}
+.ly{background:linear-gradient(135deg,#454c96,#1d2154 52%,#323977)}
+.bk{transform:translateZ(-12px) rotateY(180deg);backface-visibility:hidden;background:linear-gradient(135deg,#454c96,#1d2154 52%,#323977)}
+
+.on .ph{box-shadow:0 0 46px -6px var(--a),0 30px 50px -22px #000}
+.float{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.scr{position:relative;height:100%;border-radius:40px;overflow:hidden;background:linear-gradient(var(--ang,160deg),#23287a,#0f5f8a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;color:#fff;text-align:center}
+.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.isl{position:absolute;top:11px;left:50%;width:32%;height:17px;margin-left:-16%;border-radius:99px;background:#02030c;z-index:3}
+.gl{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 38%);pointer-events:none;z-index:2}
+.play{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.92);color:#1b2070;display:grid;place-items:center;font-size:21px;padding-left:4px}
+.scr b{font-family:"Unbounded","DM Sans",sans-serif;font-size:15px;line-height:1.3}
+.scr small{font-size:13px;opacity:.85}
+.meta{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.meta button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:22px;cursor:pointer}
+.meta div{min-width:170px}
+.meta b{display:block;font-family:"Unbounded","DM Sans",sans-serif;font-size:16px}
+.meta span{color:var(--mute);font-size:14px}
+.more{margin-top:26px}
+.svc{padding:70px 22px 30px}
+.svc h2,.cta h2,.gh h2{font-size:clamp(26px,4.2vw,40px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:32px}
+.sc{padding:28px 26px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.05)}
+.sc::before{content:"";display:block;width:38px;height:4px;border-radius:4px;background:var(--g);margin-bottom:18px}
+.sc h3{font-size:17px;margin-bottom:8px}
+.sc p{color:var(--mute);font-size:15.5px}
+.cta{padding:80px 22px 70px}
+.cta p{color:var(--mute);margin-top:12px;max-width:52ch}
+.cts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:30px}
+.ct{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.05);text-decoration:none;overflow-wrap:anywhere}
+.ct i{flex:none;width:48px;height:48px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.ct svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ct b{display:block;font-size:16px;line-height:1.3}.ct span{color:var(--mute);font-size:14.5px}
+footer{padding:26px 22px 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.gh{padding:clamp(40px,8vh,80px) 22px 10px}
+.back{display:inline-block;color:var(--mute);text-decoration:none;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips button{padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.chips button.on{background:var(--g);border-color:transparent}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;padding:26px 22px 60px}
+.tile{aspect-ratio:9/16;border:1px solid var(--line);border-radius:24px;cursor:pointer;padding:0;font:inherit;width:100%}
+.tile.scr{box-shadow:none}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(3,5,18,.9);display:grid;place-items:center;padding:18px}
+.lbx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;z-index:2}
+.lbf{height:min(86svh,calc((100vw - 36px)*16/9));aspect-ratio:9/16}
+.lbf .ph{height:100%}
+.lbf video{background:#000}
+.btn,.ct,.sc,.tile,.chips button,.meta button{transition:transform .2s ease,border-color .2s ease}
+@media (hover:hover){.btn:hover,.ct:hover,.chips button:hover,.meta button:hover{transform:scale(1.06)}.sc:hover{transform:scale(1.03)}.tile:hover{transform:scale(1.04)}.sc:hover,.ct:hover{border-color:rgba(46,197,255,.5)}}
+.btn:focus-visible,.ct:focus-visible{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}.btn,.ct,.sc,.tile,.chips button,.meta button{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+
+<main id="home">
+<header class="wrap hero" id="top">
+  <div class="hi"><h1>Hi, I’m Pereira.</h1><p class="role">Video Editor</p></div>
+  <div class="photo" id="photo"><img src="assets/portrait.jpg" alt="Portrait of Pereira Isaac Adaun" style="object-position:center 12%" decoding="async"></div>
+  <div class="txt">
+    <div class="about">
+      <p>I’m Pereira Isaac Adaun, a video editor and beauty retoucher with a curiosity for pretty much anything media.</p>
+      <p>I turn raw footage into short videos people watch to the end: podcast clips cut for punch, talking head videos with tight pacing and clean captions, and event highlight reels that keep the energy of the day.</p>
+      <p>My editing skills come from constant practice and learning. I study what holds attention, test it on every project, and keep refining my craft. Each edit is built on story flow: a strong opening, no dead air, and captions you can read at a glance. My confidence comes from hours of practice, and the proof is in the work.</p>
+      
+    </div>
+    <div class="btns"><a class="btn pri" href="#work">See my work</a><a class="btn" href="#contact">Let’s talk</a></div>
+  </div>
+</header>
+
+<section class="work" id="work" aria-label="Some of my work">
+  <h2>Some of My Work</h2>
+  <p class="hint">Drag or swipe to spin the wheel. Tap the front phone to watch.</p>
+  <div class="stage" id="stage" tabindex="0" aria-label="Video carousel"><div class="ring" id="ring"></div></div>
+  <div class="meta">
+    <button id="prev" aria-label="Previous clip">‹</button>
+    <div><span id="cnt"></span></div>
+    <button id="next" aria-label="Next clip">›</button>
+  </div>
+  <a class="btn pri more" href="#gallery">See more of my work</a>
+</section>
+
+<section class="wrap svc" id="services">
+  <h2>What I do</h2>
+  <div class="grid">
+    <div class="sc"><h3>Short-form video editing</h3><p>Reels, TikToks and Shorts cut for a strong hook, fast pace and captions that keep people watching.</p></div>
+    <div class="sc"><h3>Podcast clipping</h3><p>Long conversations turned into punchy, shareable clips with clean framing and captions.</p></div>
+    <div class="sc"><h3>Talking head editing</h3><p>Tight cuts, balanced audio and subtle polish so your message lands.</p></div>
+    <div class="sc"><h3>Event highlight reels</h3><p>The best moments of your event, edited into a story with flow, music and a strong finish.</p></div>
+  </div>
+</section>
+
+<section class="wrap cta" id="contact">
+  <h2>Got footage? Let’s make it watchable.</h2>
+  <p>Send me a clip or tell me what you’re working on, and I’ll get back to you.</p>
+  <div class="cts">
+    <a class="ct" href="mailto:adaunpereira@yahoo.com"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg></i><div><b>Email</b><span>adaunpereira@yahoo.com</span></div></a>
+    <a class="ct" href="tel:+2347011305824"><i><svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.4 4.2-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2 4.2 1.4v3A2.6 2.6 0 0 1 17.4 19C9.9 19 5 14.1 5 6.6A2.6 2.6 0 0 1 6.6 3z"/></svg></i><div><b>Phone</b><span>+234 (0)70-1130-5824</span></div></a>
+    <a class="ct" href="https://wa.me/2347011305824" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.3 8.6c.3 2.4 2.3 4.4 4.8 4.9l1-1.2-1.7-.9-.7.6a4 4 0 0 1-1.9-1.9l.6-.7-.9-1.7z"/></svg></i><div><b>WhatsApp</b><span>Message me</span></div></a>
+  </div>
+</section>
+<footer class="wrap">© 2026 Pereira Isaac Adaun</footer>
+</main>
+
+<main id="gal" hidden>
+  <header class="wrap gh">
+    <a class="back" href="#work">‹ Back to home</a>
+    <h2>All my work</h2>
+    <div class="chips" id="chips"></div>
+  </header>
+  <div class="wrap tiles" id="tiles"></div>
+  <footer class="wrap">© 2026 Pereira Isaac Adaun</footer>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Video player"><button class="lbx" id="lbx" aria-label="Close">✕</button><div class="lbf" id="lbf"></div></div>
+
+<script src="videos.js"></script>
+<script>
+/* The video list lives in videos.js. The first 6 appear in the 3D carousel; all appear in the gallery. */
+const ANG=[160,200,140,180,220,120,150,190,170,130,210];
+const all=(window.VIDEOS||[]).map((r,i)=>({t:r[0],k:r[1]||"",s:r[2]||null,p:r[3]||null,ang:ANG[i%ANG.length]+"deg"}));
+const items=all.slice(0,6);
+const N=items.length,step=360/N;
+const $=id=>document.getElementById(id);
+const media=it=>it.s?`<video muted loop playsinline preload="metadata" data-s="${it.p||it.s}"></video>`:`<div class="play">▶</div><small>Your clip goes here</small>`;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.s;v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
+const watch=r=>r.querySelectorAll('video[data-s]').forEach(v=>{v.muted=true;io.observe(v)});
+
+const ring=$('ring'),stage=$('stage');
+const LY=Array.from({length:24},(_,k)=>`<i class="ly" style="transform:translateZ(${k-11.5}px)"></i>`).join('');
+ring.innerHTML=items.map((it,i)=>`<div class="card" style="--d:${-i*.8}s"><div class="float">${LY}<div class="bk"></div><div class="ph"><div class="scr" style="--ang:${it.ang}">${media(it)}<span class="gl"></span></div></div></div></div>`).join('');
+const cards=[...ring.children];
+/* Only the front card plays; its two neighbours are preloaded paused; the rest stay unloaded until they get close. */
+function syncVideos(){if(idx<0)return;const off=document.hidden||$('home').hidden||!$('lb').hidden;cards.forEach((c,i)=>{const v=c.querySelector('video[data-s]');if(!v)return;const d=Math.min((i-idx+N)%N,(idx-i+N)%N);v.muted=true;if(d<=1&&!v.getAttribute('src')){v.preload='auto';v.src=v.dataset.s+'#t=0.001'}if(d===0&&!off)v.play().catch(()=>{});else v.pause()})}
+addEventListener('visibilitychange',syncVideos);
+let W,R,cur=0,drag=0,dragging=false,sx=0,moved=0,idx=-1;
+function size(){W=Math.min(230,innerWidth*.44);R=Math.round(W*1.5);stage.style.setProperty('--w',W+'px');cards.forEach((c,i)=>c.style.transform=`rotateY(${i*step}deg) translateZ(${R}px)`)}
+function tick(){
+  const target=dragging?drag:Math.round(drag/step)*step;
+  cur+=(target-cur)*.12;
+  ring.style.transform=`translateZ(${-R}px) rotateY(${-cur}deg)`;
+  cards.forEach((c,i)=>{const d=((i*step-cur)%360+540)%360-180,f=(Math.cos(d*Math.PI/180)+1)/2;c.style.setProperty('--br',(.28+.72*f*f).toFixed(2))});
+  const a=((Math.round(cur/step)%N)+N)%N;
+  if(a!==idx){idx=a;$('cnt').textContent=`${a+1} of ${N}`;cards.forEach((c,i)=>c.classList.toggle('on',i===a));syncVideos()}
+  requestAnimationFrame(tick)
+}
+function goTo(i){let d=((i-idx)%N+N)%N;if(d>N/2)d-=N;drag=Math.round(drag/step)*step+d*step}
+stage.addEventListener('pointerdown',e=>{dragging=true;sx=e.clientX;moved=0;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-sx;moved+=Math.abs(dx);drag-=dx*.4;sx=e.clientX});
+stage.addEventListener('pointerup',e=>{dragging=false;if(moved<6){const c=document.elementFromPoint(e.clientX,e.clientY),k=c&&c.closest('.card');if(k){const i=cards.indexOf(k);i===idx?openLB(items[i]):goTo(i)}}});
+stage.addEventListener('pointercancel',()=>dragging=false);
+stage.addEventListener('keydown',e=>{if(e.key==='Enter')openLB(items[idx])});
+$('next').onclick=()=>drag=Math.round(drag/step)*step+step;
+$('prev').onclick=()=>drag=Math.round(drag/step)*step-step;
+addEventListener('keydown',e=>{if(!$('lb').hidden){if(e.key==='Escape')closeLB();return}if($('home').hidden)return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+addEventListener('resize',size);
+
+let opener=null;
+function openLB(it){opener=document.activeElement;cards.forEach(c=>{const v=c.querySelector('video');if(v)v.pause()});$('lbf').innerHTML=`<div class="ph"><div class="scr" style="--ang:${it.ang}">${it.s?`<video controls autoplay playsinline src="${it.s}"></video>`:`<div class="play">▶</div><small>Your clip will play here</small>`}</div></div>`;$('lb').hidden=false;$('lbx').focus()}
+function closeLB(){$('lb').hidden=true;$('lbf').innerHTML='';syncVideos();if(opener)opener.focus()}
+$('lbx').onclick=closeLB;
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))closeLB()});
+
+const cats=["All",...new Set(all.flatMap(x=>x.k.split(",").map(t=>t.trim()).filter(Boolean)))];let cat="All";
+function renderGal(){
+  $('chips').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}">${c}</button>`).join('');
+  [...$('chips').children].forEach(b=>b.onclick=()=>{cat=b.textContent;renderGal()});
+  const list=all.filter(x=>cat==="All"||x.k.includes(cat));
+  $('tiles').innerHTML=list.map((it,i)=>`<button class="tile scr" data-i="${i}" style="--ang:${it.ang}" aria-label="Watch video ${i+1}">${media(it)}<span class="gl"></span></button>`).join('');
+  [...$('tiles').children].forEach((b,i)=>b.onclick=()=>openLB(list[i]));watch($('tiles'));
+}
+function route(){
+  const g=location.hash==='#gallery';
+  $('home').hidden=g;$('gal').hidden=!g;syncVideos();
+  document.title=g?'Pereira | All Work':'Pereira | Video Editor';
+  if(g){renderGal();scrollTo(0,0)}else{const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+}
+addEventListener('hashchange',route);
+size();tick();route();
+</script>
+</body>
+</html>
