@@ -165,11 +165,11 @@ footer{padding:26px 22px 40px;color:var(--mute);font-size:14px;border-top:1px so
 <script>
 /* The video list lives in videos.js. The first 6 appear in the 3D carousel; all appear in the gallery. */
 const ANG=[160,200,140,180,220,120,150,190,170,130,210];
-const all=(window.VIDEOS||[]).map((r,i)=>({t:r[0],k:r[1]||"",s:r[2]||null,p:r[3]||null,ang:ANG[i%ANG.length]+"deg"}));
+const all=(window.VIDEOS||[]).map((r,i)=>({t:r[0],k:r[1]||"",s:r[2]||null,p:r[3]||null,o:r[4]||null,ang:ANG[i%ANG.length]+"deg"}));
 const items=all.slice(0,6);
 const N=items.length,step=360/N;
 const $=id=>document.getElementById(id);
-const media=it=>it.s?`<video muted loop playsinline preload="metadata" data-s="${it.p||it.s}"></video>`:`<div class="play">▶</div><small>Your clip goes here</small>`;
+const media=it=>it.s?`<video muted loop playsinline preload="metadata"${it.o?` poster="${it.o}"`:''} data-s="${it.p||it.s}"></video>`:`<div class="play">▶</div><small>Your clip goes here</small>`;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.s;v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
 const watch=r=>r.querySelectorAll('video[data-s]').forEach(v=>{v.muted=true;io.observe(v)});
 
@@ -178,7 +178,7 @@ const LY=Array.from({length:24},(_,k)=>`<i class="ly" style="transform:translate
 ring.innerHTML=items.map((it,i)=>`<div class="card" style="--d:${-i*.8}s"><div class="float">${LY}<div class="bk"></div><div class="ph"><div class="scr" style="--ang:${it.ang}">${media(it)}<span class="gl"></span></div></div></div></div>`).join('');
 const cards=[...ring.children];
 /* Only the front card plays; its two neighbours are preloaded paused; the rest stay unloaded until they get close. */
-function syncVideos(){if(idx<0)return;const off=document.hidden||$('home').hidden||!$('lb').hidden;cards.forEach((c,i)=>{const v=c.querySelector('video[data-s]');if(!v)return;const d=Math.min((i-idx+N)%N,(idx-i+N)%N);v.muted=true;if(d<=1&&!v.getAttribute('src')){v.preload='auto';v.src=v.dataset.s+'#t=0.001'}if(d===0&&!off)v.play().catch(()=>{});else v.pause()})}
+function syncVideos(){if(idx<0)return;const off=document.hidden||$('home').hidden||!$('lb').hidden;cards.forEach((c,i)=>{const v=c.querySelector('video[data-s]');if(!v)return;const d=Math.min((i-idx+N)%N,(idx-i+N)%N);v.muted=true;if(d<=2&&!v.getAttribute('src')){v.preload='auto';v.src=v.dataset.s+'#t=0.001'}if(d===0&&!off)v.play().catch(()=>{});else v.pause()})}
 addEventListener('visibilitychange',syncVideos);
 let W,R,cur=0,drag=0,dragging=false,sx=0,moved=0,idx=-1;
 function size(){W=Math.min(230,innerWidth*.44);R=Math.round(W*1.5);stage.style.setProperty('--w',W+'px');cards.forEach((c,i)=>c.style.transform=`rotateY(${i*step}deg) translateZ(${R}px)`)}
@@ -203,7 +203,7 @@ addEventListener('keydown',e=>{if(!$('lb').hidden){if(e.key==='Escape')closeLB()
 addEventListener('resize',size);
 
 let opener=null;
-function openLB(it){opener=document.activeElement;cards.forEach(c=>{const v=c.querySelector('video');if(v)v.pause()});$('lbf').innerHTML=`<div class="ph"><div class="scr" style="--ang:${it.ang}">${it.s?`<video controls autoplay playsinline src="${it.s}"></video>`:`<div class="play">▶</div><small>Your clip will play here</small>`}</div></div>`;$('lb').hidden=false;$('lbx').focus()}
+function openLB(it){opener=document.activeElement;cards.forEach(c=>{const v=c.querySelector('video');if(v)v.pause()});$('lbf').innerHTML=`<div class="ph"><div class="scr" style="--ang:${it.ang}">${it.s?`<video controls autoplay playsinline preload="auto"${it.o?` poster="${it.o}"`:''} src="${it.s}"></video>`:`<div class="play">▶</div><small>Your clip will play here</small>`}</div></div>`;$('lb').hidden=false;$('lbx').focus()}
 function closeLB(){$('lb').hidden=true;$('lbf').innerHTML='';syncVideos();if(opener)opener.focus()}
 $('lbx').onclick=closeLB;
 $('lb').addEventListener('click',e=>{if(e.target===$('lb'))closeLB()});
